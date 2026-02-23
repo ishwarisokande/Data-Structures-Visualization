@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Merge Sort Visualizer</title>
+    <link rel="stylesheet" href="mergesort.css">
+</head>
+
+<body>
+
+    <h1>Merge Sort Visualization</h1>
+
+    <div class="info-section">
+        <div class="info-box">
+            <h3>🔹 What is Merge Sort?</h3>
+            <p>Merge Sort is a Divide and Conquer algorithm. It divides the input array into two halves, calls itself
+                for the two halves, and then merges the two sorted halves.</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="generateArray()">Generate Array</button>
+        <button onclick="startMergeSort()">Start Merge Sort</button>
+    </div>
+
+    <div id="array-container"></div>
+
+    <div class="info-section">
+        <div class="info-box">
+            <h3>⏳ Time Complexity</h3>
+            <ul>
+                <li><strong>Best Case:</strong> O(n log n)</li>
+                <li><strong>Average Case:</strong> O(n log n)</li>
+                <li><strong>Worst Case:</strong> O(n log n)</li>
+            </ul>
+        </div>
+
+        <div class="info-box" style="width: 100%; max-width: 620px;">
+            <h3>💻 Algorithm / Pseudocode</h3>
+            <div class="pseudocode">
+                MergeSort(arr[], l, r)
+                If r > l
+                1. Find the middle point to divide the array into two halves:
+                middle m = l + (r-l)/2
+                2. Call mergeSort for first half:
+                Call mergeSort(arr, l, m)
+                3. Call mergeSort for second half:
+                Call mergeSort(arr, m+1, r)
+                4. Merge the two halves sorted in step 2 and 3:
+                Call merge(arr, l, m, r)
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>✅ Advantages</h3>
+            <ul>
+                <li>Stable sorting algorithm.</li>
+                <li>Guaranteed O(n log n) performance.</li>
+                <li>Good for sorting Linked Lists.</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>❌ Disadvantages</h3>
+            <ul>
+                <li>Requires O(n) extra space.</li>
+                <li>Slower for smaller tasks compared to Insertion Sort.</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>🌍 Applications</h3>
+            <ul>
+                <li>Sorting Linked Lists.</li>
+                <li>Inversion Count Problem.</li>
+                <li>External Sorting.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="mergesort.js"></script>
+</body>
+
+</html>

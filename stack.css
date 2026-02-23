@@ -1,0 +1,120 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f3e5f5;
+    color: #333;
+    padding: 2rem;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #9b59b6;
+    margin-bottom: 1rem;
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 16px;
+    margin: 0 5px;
+    background-color: #9b59b6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: #8e44ad;
+}
+
+.stack-container {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+    min-height: 200px;
+}
+
+.stack-element {
+    background-color: #00b894;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 10px;
+    font-weight: bold;
+    position: relative;
+    animation: slideIn 0.5s ease;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes slideIn {
+    0% {
+        transform: translateY(60px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    0% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-60px);
+        opacity: 0;
+    }
+}
+
+.info-sections {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px auto;
+    max-width: 1200px;
+}
+
+.info-box {
+    flex: 1 1 300px;
+    background-color: #ffffff;
+    border-left: 6px solid #9b59b6;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.info-box h2 {
+    margin-top: 0;
+    color: #9b59b6;
+    font-size: 1.4rem;
+}
+
+.info-box ul {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.info-box li {
+    margin-bottom: 8px;
+}

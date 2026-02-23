@@ -1,0 +1,341 @@
+/* General styles */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f3e5f5;
+    color: #333;
+    margin: 0;
+    padding: 2rem;
+    text-align: center;
+}
+
+.input-number,
+.btn,
+.select,
+.position-input {
+    margin: 0.5rem;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.btn {
+    background-color: #9b59b6;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    background-color: #8e44ad;
+    transform: scale(1.05);
+}
+
+.select,
+.input-number,
+.position-input {
+    width: 170px;
+}
+
+.select:hover,
+.input-number:hover,
+.position-input:hover {
+    border-color: #9b59b6;
+    box-shadow: 0 0 6px rgba(155, 89, 182, 0.4);
+}
+
+.dropdown-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Shared List Layout */
+.list-wrapper {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.list-column {
+    flex: 1 1 500px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Singly Linked List */
+.linked-list-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.linked-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 15px;
+    border: 2px solid #000;
+    background-color: #f3e5f5;
+    border-radius: 5px;
+    min-width: 60px;
+    font-weight: bold;
+    position: relative;
+}
+
+.arrow {
+    font-size: 24px;
+    margin: 0 10px;
+    color: #9b59b6;
+    font-weight: bold;
+}
+
+/* Middle insertion animation */
+.middle-insert {
+    animation: insertMiddle 1.5s ease-out forwards;
+    background-color: #ffa502;
+    transform: translateY(20px) scale(1.1);
+}
+
+@keyframes insertMiddle {
+    0% {
+        transform: translateY(60px) scale(0.5);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translateY(30px) scale(1.05);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(0px) scale(1);
+        opacity: 1;
+    }
+}
+
+/* NULL Node */
+.null-node {
+    font-weight: bold;
+    color: red;
+    font-size: 16px;
+}
+
+/* Doubly Linked List */
+#doubly-linked-list {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.doubly-node {
+    background-color: #0f0f0f;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    min-width: 60px;
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.pointer-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: bold;
+    color: #000;
+    font-size: 20px;
+    gap: 4px;
+}
+
+.pointer {
+    font-size: 24px;
+    line-height: 1;
+    color: #000;
+    font-weight: bold;
+}
+
+/* NULL for DLL */
+.null-node-dll {
+    background-color: #6c757d;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.list-section {
+    margin: 40px auto;
+    padding: 30px 20px;
+    max-width: 1000px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* =======================
+   Linked List Description Table
+   ======================= */
+.comparison-section {
+    margin: 40px auto;
+    padding: 30px;
+    max-width: 950px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.comparison-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 2px solid #9b59b6;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.comparison-table thead {
+    background-color: #f3e5f5;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 14px 18px;
+    border: 1px solid #ddd;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.comparison-table th {
+    background-color: #9b59b6;
+    color: #fff;
+    font-weight: 600;
+}
+
+.comparison-table tr:nth-child(even) {
+    background-color: #f9f9fb;
+}
+
+.comparison-table tr:hover {
+    background-color: #ede7f6;
+    transition: background-color 0.3s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+
+    .comparison-table,
+    .comparison-table thead,
+    .comparison-table tbody,
+    .comparison-table th,
+    .comparison-table td,
+    .comparison-table tr {
+        display: block;
+    }
+
+    .comparison-table thead tr {
+        display: none;
+    }
+
+    .comparison-table td {
+        position: relative;
+        padding-left: 50%;
+        text-align: left;
+        border: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .comparison-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        top: 14px;
+        font-weight: bold;
+        color: #4e89ff;
+    }
+
+    .comparison-section h2 {
+        font-size: 1.5rem;
+    }
+}
+
+.info-wrapper {
+    margin: 30px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+.info-section {
+    margin-bottom: 50px;
+}
+
+.info-section h2 {
+    color: #9b59b6;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    border-left: 6px solid #9b59b6;
+    padding-left: 12px;
+}
+
+.info-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.info-box {
+    flex: 1 1 250px;
+    background: #fff;
+    border-left: 6px solid #9b59b6;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-5px);
+}
+
+.info-box h3 {
+    margin-top: 0;
+    color: #9b59b6;
+    font-size: 1.3rem;
+}
+
+.info-box ul {
+    padding-left: 20px;
+}
+
+.info-box li {
+    margin-bottom: 8px;
+}

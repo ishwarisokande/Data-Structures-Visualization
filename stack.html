@@ -1,0 +1,92 @@
+==================================================================================
+6.Stack :
+Stack.html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stack Visualizer</title>
+    <link rel="stylesheet" href="stack.css" />
+</head>
+
+<body>
+    <h1>Stack Visualizer</h1>
+    <div class="info-sections">
+        <div class="info-box">
+            <h2>📚 What is a Stack?</h2>
+            <p>
+                A <strong>Stack</strong> is a linear data structure that follows the <strong>Last In, First Out
+                    (LIFO)</strong> principle.
+                The last element inserted into the stack is the first one to be removed.
+            </p>
+        </div>
+
+        <div class="info-box">
+            <h2>✅ Advantages</h2>
+            <ul>
+                <li>Simple and easy to implement.</li>
+                <li>Efficient memory usage in function call management.</li>
+                <li>Supports backtracking and undo operations easily.</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h2>🧠 Applications</h2>
+            <ul>
+                <li>Function call/return tracking in programming languages.</li>
+                <li>Undo-redo systems in editors.</li>
+                <li>Backtracking algorithms (e.g., maze solving).</li>
+                <li>Expression evaluation and syntax parsing.</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h2>🛠️ Key Operations</h2>
+            <ul>
+                <li><strong>Push:</strong> Add an element to the top of the stack.</li>
+                <li><strong>Pop:</strong> Remove the top element of the stack.</li>
+                <li><strong>Peek/Top:</strong> View the top element without removing it.</li>
+                <li><strong>isEmpty:</strong> Check if the stack is empty.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="info-sections">
+        <div class="info-box" style="width: 100%; max-width: 800px;">
+            <h2>💻 Algorithm / Pseudocode</h2>
+            <pre style="background: #f4f4f4; padding: 10px; border-radius: 5px; text-align: left;">
+// Push Operation
+procedure push(stack, value)
+    if stack is full
+        return overflow
+    top = top + 1
+    stack[top] = value
+end procedure
+
+// Pop Operation
+procedure pop(stack)
+    if stack is empty
+        return underflow
+    value = stack[top]
+    top = top - 1
+    return value
+end procedure
+            </pre>
+        </div>
+    </div>
+
+
+    <div class="controls">
+        <input type="number" id="stackValue" placeholder="Enter value" />
+        <button onclick="push()">Push</button>
+        <button onclick="pop()">Pop</button>
+    </div>
+
+    <div class="stack-container" id="stackContainer"></div>
+
+    <script src="stack.js"></script>
+</body>
+
+</html>-

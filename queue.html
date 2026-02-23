@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Queue Visualizer</title>
+    <link rel="stylesheet" href="queue.css" />
+</head>
+
+<body>
+
+    <h1>Queue Visualizer</h1>
+
+    <!-- ===== YOUR INFORMATION SECTION (UNCHANGED) ===== -->
+    <div class="info-section">
+
+        <div class="info-box">
+            <h3>What is a Queue?</h3>
+            <p>
+                A <strong>Queue</strong> is a linear data structure that follows the
+                <strong>FIFO</strong> (First In First Out) principle.
+                The element inserted first is removed first.
+            </p>
+        </div>
+
+        <div class="info-box">
+            <h3>Key Features</h3>
+            <ul>
+                <li>Insertion at rear, deletion at front.</li>
+                <li>Follows FIFO ordering.</li>
+                <li>Implemented using arrays or linked lists.</li>
+                <li>Structured data flow.</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>Advantages</h3>
+            <ul>
+                <li>Efficient task management.</li>
+                <li>Useful in scheduling systems.</li>
+                <li>Simple to implement.</li>
+                <li>Extendable to circular/priority queues.</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>Applications</h3>
+            <ul>
+                <li>Task scheduling</li>
+                <li>Print queue</li>
+                <li>Handling web requests</li>
+                <li>Customer service systems</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="info-section">
+        <div class="info-box" style="width: 100%; max-width: 800px;">
+            <h3>💻 Algorithm / Pseudocode</h3>
+            <pre style="background: #f4f4f4; padding: 10px; border-radius: 5px; text-align: left; overflow-x: auto;">
+// Enqueue Operation
+procedure enqueue(queue, value)
+    if queue is full
+        return overflow
+    rear = rear + 1
+    queue[rear] = value
+end procedure
+
+// Dequeue Operation
+procedure dequeue(queue)
+    if queue is empty
+        return underflow
+    value = queue[front]
+    front = front + 1
+    return value
+end procedure
+            </pre>
+        </div>
+    </div>
+
+    <!-- ===== CONTROLS ===== -->
+    <div class="controls">
+        <select id="modeSelect" onchange="changeMode()">
+            <option value="normal">Normal Queue</option>
+            <option value="circular">Circular Queue</option>
+            <option value="deque">Deque</option>
+            <option value="priority">Priority Queue</option>
+        </select>
+
+        <input type="number" id="queueInput" placeholder="Enter value" />
+
+        <button onclick="enqueueAction()">Insert</button>
+        <button onclick="dequeueAction()">Delete</button>
+    </div>
+
+    <div class="queue-container" id="queueContainer"></div>
+
+    <script src="queue.js"></script>
+
+</body>
+
+</html>

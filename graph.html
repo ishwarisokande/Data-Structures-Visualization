@@ -1,0 +1,138 @@
+Graph.html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Graph Visualizer - MST</title>
+    <link rel="stylesheet" href="graph.css">
+    <style>
+        .controls {
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background-color: #f4f4f4;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .algorithm-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Graph Visualizer</h1>
+
+    <div class="info-box" style="margin-bottom: 20px;">
+        <h2>📊 What is a Graph?</h2>
+        <p>A Graph is a non-linear data structure consisting of nodes (vertices) and edges. It is used to represent
+            networks.</p>
+    </div>
+
+    <div class="controls">
+        <button id="add-node">Add Node (Click on Canvas)</button>
+        <button id="add-edge">Add Edge (Click 2 Nodes)</button>
+        <button id="run-prims">Run Prim's Algorithm</button>
+        <button id="run-kruskal">Run Kruskal's Algorithm</button>
+        <button id="clear">Clear Graph</button>
+    </div>
+
+
+
+    <canvas id="graphCanvas" width="900" height="500"></canvas>
+
+    <div id="output" class="info-box">Total MST Weight will appear here.</div>
+
+    <div class="algorithm-info">
+        <div class="info-box">
+            <h2>Prim's Algorithm</h2>
+            <p><strong>Description:</strong> Prim's algorithm starts with a single vertex and grows the Minimum Spanning
+                Tree (MST) by adding the smallest edge that connects a vertex in the MST to a vertex outside it.</p>
+
+            <p><strong>Steps:</strong></p>
+            <ol>
+                <li>Start from any vertex.</li>
+                <li>Mark it as visited.</li>
+                <li>Find the smallest edge that connects the visited vertex to any unvisited vertex.</li>
+                <li>Add the edge to the MST and mark the new vertex as visited.</li>
+                <li>Repeat until all vertices are included.</li>
+            </ol>
+
+            <div class="sub-box-container">
+                <div class="sub-box advantages">
+                    <h3>Advantages</h3>
+                    <ul>
+                        <li>Efficient for dense graphs.</li>
+                        <li>Good for graphs with many edges.</li>
+                    </ul>
+                </div>
+                <div class="sub-box disadvantages">
+                    <h3>Disadvantages</h3>
+                    <ul>
+                        <li>Needs priority queue for efficiency.</li>
+                        <li>Can be slower than Kruskal’s on sparse graphs.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h2>Kruskal's Algorithm</h2>
+            <p><strong>Description:</strong> Kruskal’s algorithm builds the MST by sorting all edges and adding them one
+                by one, skipping those that form a cycle.</p>
+
+            <p><strong>Steps:</strong></p>
+            <ol>
+                <li>Sort all edges by weight in ascending order.</li>
+                <li>Start with an empty MST.</li>
+                <li>For each edge in sorted list:
+                    <ul>
+                        <li>If it doesn't form a cycle with edges already in MST, add it.</li>
+                    </ul>
+                </li>
+                <li>Repeat until MST has (V - 1) edges.</li>
+            </ol>
+
+            <div class="sub-box-container">
+                <div class="sub-box advantages">
+                    <h3>Advantages</h3>
+                    <ul>
+                        <li>Easy to implement using Union-Find.</li>
+                        <li>Efficient for sparse graphs.</li>
+                    </ul>
+                </div>
+                <div class="sub-box disadvantages">
+                    <h3>Disadvantages</h3>
+                    <ul>
+                        <li>Requires sorting all edges (O(E log E)).</li>
+                        <li>Less efficient for dense graphs.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="info-box">
+            <h2>🌍 Applications</h2>
+            <ul>
+                <li>Social Networks (Facebook friends, LinkedIn connections).</li>
+                <li>Maps and GPS Navigation (Shortest path).</li>
+                <li>Network Routing protocols.</li>
+                <li>Recommendation Systems.</li>
+            </ul>
+        </div>
+    </div>
+    <script src="graph.js"></script>
+</body>
+
+</html>

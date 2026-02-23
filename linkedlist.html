@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linked List Visualizer</title>
+    <link rel="stylesheet" href="linkedlist.css" />
+</head>
+
+<body>
+    <h1>Linked List Visualizer</h1>
+
+    <!-- Singly Linked List Section -->
+    <section class="list-section">
+        <h2>Singly Linked List</h2>
+        <div class="info-wrapper">
+            <!-- Singly Linked List Info -->
+            <div class="info-section">
+                <h2>🔗 Singly Linked List</h2>
+                <div class="info-cards">
+                    <div class="info-box">
+                        <h3>📘 What is it?</h3>
+                        <p>A <strong>Singly Linked List</strong> is a linear data structure where each node contains
+                            data and a pointer to the next node.</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>✅ Advantages</h3>
+                        <ul>
+                            <li>Memory efficient (single pointer per node)</li>
+                            <li>Efficient for insertions/deletions at the start</li>
+                            <li>Dynamic size</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h3>🔁 Applications</h3>
+                        <ul>
+                            <li>Dynamic memory management</li>
+                            <li>Image viewer history</li>
+                            <li>Symbol tables in compilers</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h3>🛠️ Key Operations</h3>
+                        <ul>
+                            <li>Insert at start/end/position</li>
+                            <li>Delete by value</li>
+                            <li>Traversal (forward only)</li>
+                            <li>Sorting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="linked-list-controls">
+                <input type="number" id="listValue" placeholder="Enter value" class="input-number" />
+
+                <select id="insertOption" class="select">
+                    <option value="start">Insert at Start</option>
+                    <option value="end">Insert at End</option>
+                    <option value="middle">Insert at Position</option>
+                </select>
+
+                <input type="number" id="insertPos" placeholder="Enter Position" class="position-input"
+                    style="display: none;" />
+
+                <button class="btn" id="insertBtn">Insert</button>
+                <button class="btn" id="deleteBtn">Delete</button>
+                <button class="btn" onclick="linkedList.sort()">Sort Linked List</button>
+            </div>
+            <div id="linked-list" class="linked-list-container"></div>
+    </section>
+
+    <!-- Doubly Linked List Section -->
+    <section class="list-section">
+        <h2>Doubly Linked List</h2>
+        <div class="info-section">
+            <h2>🔗🔁 Doubly Linked List</h2>
+            <div class="info-cards">
+                <div class="info-box">
+                    <h3>📘 What is it?</h3>
+                    <p>A <strong>Doubly Linked List</strong> contains nodes with <strong>data</strong>, a
+                        <strong>next</strong> pointer, and a <strong>previous</strong> pointer for bidirectional
+                        traversal.
+                    </p>
+                </div>
+                <div class="info-box">
+                    <h3>✅ Advantages</h3>
+                    <ul>
+                        <li>Traverse in both directions</li>
+                        <li>Efficient deletion/insertion at both ends</li>
+                        <li>More flexible than singly linked list</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h3>🔁 Applications</h3>
+                    <ul>
+                        <li>Navigation systems (forward/back)</li>
+                        <li>Undo/redo features in editors</li>
+                        <li>Browser history</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h3>🛠️ Key Operations</h3>
+                    <ul>
+                        <li>Insert at start/end/position</li>
+                        <li>Delete by value</li>
+                        <li>Traversal (forward & backward)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <div class="linked-list-controls">
+            <input type="number" id="dllValue" placeholder="Enter value" class="input-number" />
+
+            <select id="dllInsertType" class="select">
+                <option value="start">Insert at Start</option>
+                <option value="end">Insert at End</option>
+                <option value="middle">Insert at Position</option>
+            </select>
+
+            <input type="number" id="dllInsertPos" placeholder="Enter Position" class="position-input"
+                style="display: none;" />
+
+            <button class="btn" id="dllInsertBtn">Insert</button>
+            <button class="btn" id="dllDelete">Delete</button>
+        </div>
+        <div id="doubly-linked-list" class="linked-list-container"></div>
+    </section>
+    <!-- Comparison Section -->
+    <div class="comparison-section">
+        <h2>Linked List Comparison</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Singly Linked List</th>
+                    <th>Doubly Linked List</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="Feature">Structure</td>
+                    <td data-label="Singly Linked List">Each node has data and a pointer to the next node.</td>
+                    <td data-label="Doubly Linked List">Each node has data, a pointer to the next node, and a pointer to
+                        the previous node.</td>
+                </tr>
+                <tr>
+                    <td data-label="Feature">Traversal</td>
+                    <td data-label="Singly Linked List">Only forward direction.</td>
+                    <td data-label="Doubly Linked List">Forward and backward directions.</td>
+                </tr>
+                <tr>
+                    <td data-label="Feature">Insertion</td>
+                    <td data-label="Singly Linked List">Efficient at the beginning.</td>
+                    <td data-label="Doubly Linked List">Efficient at both ends and at specific positions.</td>
+                </tr>
+                <tr>
+                    <td data-label="Feature">Deletion</td>
+                    <td data-label="Singly Linked List">Requires traversal to previous node.</td>
+                    <td data-label="Doubly Linked List">Easier and quicker with access to previous node.</td>
+                </tr>
+                <tr>
+                    <td data-label="Feature">Memory</td>
+                    <td data-label="Singly Linked List">Less memory (one pointer per node).</td>
+                    <td data-label="Doubly Linked List">More memory (two pointers per node).</td>
+                </tr>
+                <tr>
+                    <td data-label="Feature">End of List</td>
+                    <td data-label="Singly Linked List">Last node points to <code>NULL</code>.</td>
+                    <td data-label="Doubly Linked List">Last node's next is <code>NULL</code>, and first node's prev is
+                        <code>NULL</code>.
+                    </td>
+                </tr>
+                <tr>
+                    <td data-label="Feature">Common Operations</td>
+                    <td data-label="Singly Linked List">Insert at start/end/position, delete by value, sort the list.
+                    </td>
+                    <td data-label="Doubly Linked List">Insert at start/end/position, delete by value.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+
+    <!-- JS Scripts -->
+    <script src="linkedList.js" defer></script>
+
+    <script>
+        // Singly Linked List
+        const insertBtn = document.getElementById("insertBtn");
+        const deleteBtn = document.getElementById("deleteBtn");
+        const listValueInput = document.getElementById("listValue");
+        const insertOption = document.getElementById("insertOption");
+        const insertPosInput = document.getElementById("insertPos");
+
+        insertOption.addEventListener("change", () => {
+            insertPosInput.style.display = insertOption.value === "middle" ? "inline-block" : "none";
+        });
+
+        insertBtn.addEventListener("click", () => {
+            const value = parseInt(listValueInput.value);
+            const option = insertOption.value;
+            const position = parseInt(insertPosInput.value);
+
+            if (!isNaN(value)) {
+                if (option === "start") {
+                    linkedList.insertAtStart(value);
+                } else if (option === "end") {
+                    linkedList.insertAtEnd(value);
+                } else if (option === "middle") {
+                    if (!isNaN(position)) {
+                        linkedList.insertAtPosition(value, position);
+                    } else {
+                        alert("Please enter a valid position.");
+                    }
+                }
+            }
+        });
+
+        deleteBtn.addEventListener("click", () => {
+            const value = parseInt(listValueInput.value);
+            if (!isNaN(value)) {
+                linkedList.delete(value);
+            }
+        });
+
+        // Doubly Linked List
+        const dllInsertBtn = document.getElementById("dllInsertBtn");
+        const dllDeleteBtn = document.getElementById("dllDelete");
+        const dllValueInput = document.getElementById("dllValue");
+        const dllInsertOption = document.getElementById("dllInsertType");
+        const dllInsertPosInput = document.getElementById("dllInsertPos");
+
+        dllInsertOption.addEventListener("change", () => {
+            dllInsertPosInput.style.display = dllInsertOption.value === "middle" ? "inline-block" : "none";
+        });
+
+        dllInsertBtn.addEventListener("click", () => {
+            const value = parseInt(dllValueInput.value);
+            const option = dllInsertOption.value;
+            const position = parseInt(dllInsertPosInput.value);
+
+            if (!isNaN(value)) {
+                if (option === "start") {
+                    doublyList.insertAtStart(value);
+                } else if (option === "end") {
+                    doublyList.insertAtEnd(value);
+                } else if (option === "middle") {
+                    if (!isNaN(position)) {
+                        doublyList.insertAtPosition(value, position);
+                    } else {
+                        alert("Please enter a valid position.");
+                    }
+                }
+            }
+        });
+
+        dllDeleteBtn.addEventListener("click", () => {
+            const value = parseInt(dllValueInput.value);
+            if (!isNaN(value)) {
+                doublyList.delete(value);
+            }
+        });
+    </script>
+</body>
+
+</html>

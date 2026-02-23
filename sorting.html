@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Visualizer</title>
+    <link rel="stylesheet" href="array.css">
+</head>
+
+<body>
+    <h1>Sorting Algorithm Visualizer</h1>
+
+    <div class="controls">
+        <div class="control-group">
+            <button class="btn" onclick="createArray()">Generate New Array</button>
+            <div class="speed-control">
+                <label for="speed">Speed:</label>
+                <input type="range" id="speed" min="50" max="1000" step="50" value="500">
+            </div>
+        </div>
+
+        <div class="control-group">
+            <select id="algo" class="select" onchange="updateInfoSection()">
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="insertion">Insertion Sort</option>
+                <option value="merge">Merge Sort</option>
+                <option value="quick">Quick Sort</option>
+                <option value="bucket">Bucket Sort</option>
+            </select>
+            <button class="btn btn-primary" onclick="startSorting()">Start Sorting</button>
+        </div>
+    </div>
+
+    <!-- Container for Numeric Blocks -->
+    <div id="array" class="array-container"></div>
+
+    <!-- Info Section (Dynamic Content) -->
+    <div id="info-section">
+        <!-- Content will be injected by JavaScript based on selection -->
+    </div>
+
+    <!-- Hidden Info Contents to be cloned/displayed -->
+    <div id="info-content-store" style="display: none;">
+
+        <!-- Bubble Sort Info -->
+        <div id="info-bubble">
+            <div class="info-box">
+                <h3>Bubble Sort</h3>
+                <p>Repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong
+                    order.</p>
+                <p><strong>Time Complexity:</strong> O(n²)</p>
+            </div>
+            <div class="algorithm-box">
+                <h3>✅ Advantages</h3>
+                <ul>
+                    <li>Simple to implementation.</li>
+                    <li>No extra space required (O(1)).</li>
+                </ul>
+            </div>
+            <div class="algorithm-box">
+                <h3>❌ Disadvantages</h3>
+                <ul>
+                    <li>Very slow for large datasets (O(n²)).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Selection Sort Info -->
+        <div id="info-selection">
+            <div class="info-box">
+                <h3>Selection Sort</h3>
+                <p>Divides the input list into two parts: the sublist of items already sorted and the sublist of items
+                    remaining to be sorted.</p>
+                <p><strong>Time Complexity:</strong> O(n²)</p>
+            </div>
+            <div class="algorithm-box">
+                <h3>✅ Advantages</h3>
+                <ul>
+                    <li>Performs well on small lists.</li>
+                    <li>Minimal memory writes (O(n) swaps).</li>
+                </ul>
+            </div>
+            <div class="algorithm-box">
+                <h3>❌ Disadvantages</h3>
+                <ul>
+                    <li>O(n²) complexity makes it inefficient for large lists.</li>
+                    <li>Not stable.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Insertion Sort Info -->
+        <div id="info-insertion">
+            <div class="info-box">
+                <h3>Insertion Sort</h3>
+                <p>Builds the final sorted array one item at a time. It is much less efficient on large lists than more
+                    advanced algorithms.</p>
+                <p><strong>Time Complexity:</strong> O(n²)</p>
+            </div>
+            <div class="algorithm-box">
+                <h3>✅ Advantages</h3>
+                <ul>
+                    <li> efficient for small data sets.</li>
+                    <li>Stable sort.</li>
+                    <li>Adaptive: efficient for datasets that are already substantially sorted.</li>
+                </ul>
+            </div>
+            <div class="algorithm-box">
+                <h3>❌ Disadvantages</h3>
+                <ul>
+                    <li>Inefficient for large lists.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Merge Sort Info -->
+        <div id="info-merge">
+            <div class="info-box">
+                <h3>Merge Sort</h3>
+                <p>A Divide and Conquer algorithm. It divides the input array into two halves, calls itself for the two
+                    halves, and then merges the two sorted halves.</p>
+                <p><strong>Time Complexity:</strong> O(n log n)</p>
+            </div>
+            <div class="algorithm-box">
+                <h3>✅ Advantages</h3>
+                <ul>
+                    <li>Stable sorting algorithm.</li>
+                    <li>Guaranteed O(n log n) performance.</li>
+                </ul>
+            </div>
+            <div class="algorithm-box">
+                <h3>❌ Disadvantages</h3>
+                <ul>
+                    <li>Requires O(n) extra space.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quick Sort Info -->
+        <div id="info-quick">
+            <div class="info-box">
+                <h3>Quick Sort</h3>
+                <p>A Divide and Conquer algorithm. It picks an element as a pivot and partitions the given array around
+                    the picked pivot.</p>
+                <p><strong>Time Complexity:</strong> O(n log n) average, O(n²) worst case</p>
+            </div>
+            <div class="algorithm-box">
+                <h3>✅ Advantages</h3>
+                <ul>
+                    <li>Efficient for large datasets.</li>
+                    <li>In-place sort (small stack space).</li>
+                </ul>
+            </div>
+            <div class="algorithm-box">
+                <h3>❌ Disadvantages</h3>
+                <ul>
+                    <li>Unstable sorting.</li>
+                    <li>Worst-case is O(n²).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bucket Sort Info -->
+        <div id="info-bucket">
+            <div class="info-box">
+                <h3>Bucket Sort</h3>
+                <p>Distributes elements of an array into a number of buckets. Each bucket is then sorted individually.
+                </p>
+                <p><strong>Time Complexity:</strong> O(n + k) average, O(n²) worst case</p>
+            </div>
+            <div class="algorithm-box">
+                <h3>✅ Advantages</h3>
+                <ul>
+                    <li>Extremely fast for uniformly distributed data.</li>
+                    <li>Can comprise stable sorts.</li>
+                </ul>
+            </div>
+            <div class="algorithm-box">
+                <h3>❌ Disadvantages</h3>
+                <ul>
+                    <li>Requires extra space for buckets.</li>
+                    <li>Performance depends on distribution of data.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="array.js"></script>
+    <script src="bubblesort.js"></script>
+    <script src="selectionsort.js"></script>
+    <script src="insertionsort.js"></script>
+    <script src="mergesort.js"></script>
+    <script src="quicksort.js"></script>
+    <script src="bucketsort.js"></script>
+
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createArray();
+            updateInfoSection();
+        });
+
+        function updateInfoSection() {
+            const algo = document.getElementById('algo').value;
+            const infoSection = document.getElementById('info-section');
+            const contentStore = document.getElementById('info-content-store');
+
+            // Clear current info
+            infoSection.innerHTML = '';
+
+            // Get relevant info
+            const sourceId = `info-${algo}`;
+            const sourceContent = document.getElementById(sourceId);
+
+            if (sourceContent) {
+                infoSection.innerHTML = sourceContent.innerHTML;
+            }
+        }
+    </script>
+</body>
+
+</html>

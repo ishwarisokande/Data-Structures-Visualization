@@ -1,0 +1,107 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    text-align: center;
+    padding: 2rem;
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 150px;
+    margin-right: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    background: #9b59b6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #8e44ad;
+}
+
+.queue-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.queue-element {
+    background: #8e44ad;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    position: relative;
+    animation: slideIn 0.4s ease;
+    font-weight: bold;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-60px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    to {
+        transform: translateY(60px);
+        opacity: 0;
+    }
+}
+
+.info-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.info-box {
+    background-color: #fff;
+    border: 2px solid #9b59b6;
+    border-radius: 15px;
+    padding: 20px;
+    width: 280px;
+    box-shadow: 0 5px 15px rgba(155, 89, 182, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-5px);
+}
+
+.info-box h3 {
+    margin-bottom: 10px;
+    color: #9b59b6;
+}
+
+.info-box p,
+.info-box ul {
+    font-size: 15px;
+    color: #333;
+}
+
+.info-box ul {
+    padding-left: 20px;
+    list-style-type: disc;
+}

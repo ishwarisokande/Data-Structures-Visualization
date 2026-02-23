@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quick Sort Visualizer</title>
+    <link rel="stylesheet" href="quicksort.css">
+</head>
+
+<body>
+
+    <h1>Quick Sort Visualization</h1>
+
+    <div class="info-section">
+        <div class="info-box">
+            <h3>🔹 What is Quick Sort?</h3>
+            <p>Quick Sort is a Divide and Conquer algorithm. It picks an element as a pivot and partitions the given
+                array around the picked pivot.</p>
+        </div>
+
+        <div class="controls">
+            <button onclick="generateArray()">Generate Array</button>
+            <button onclick="startQuickSort()">Start Quick Sort</button>
+        </div>
+
+        <div id="array-container"></div>
+
+        <div class="info-section">
+            <div class="info-box">
+                <h3>⏳ Time Complexity</h3>
+                <ul>
+                    <li><strong>Best Case:</strong> O(n log n)</li>
+                    <li><strong>Average Case:</strong> O(n log n)</li>
+                    <li><strong>Worst Case:</strong> O(n²) (when array is already sorted)</li>
+                </ul>
+            </div>
+
+            <div class="info-box" style="width: 100%; max-width: 620px;">
+                <h3>💻 Algorithm / Pseudocode</h3>
+                <div class="pseudocode">
+                    quickSort(arr[], low, high)
+                    {
+                    if (low < high) { /* pi is partitioning index, arr[pi] is now at right place */ pi=partition(arr,
+                        low, high); quickSort(arr, low, pi - 1); // Before pi quickSort(arr, pi + 1, high); // After pi
+                        } } </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>✅ Advantages</h3>
+                    <ul>
+                        <li>Efficient for large datasets.</li>
+                        <li>In-place sort (requires small stack space).</li>
+                        <li>Cache friendly.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h3>❌ Disadvantages</h3>
+                    <ul>
+                        <li>Unstable sorting.</li>
+                        <li>Worst-case complexity is O(n²).</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h3>🌍 Applications</h3>
+                    <ul>
+                        <li>Commercial computing (used in many standard libraries).</li>
+                        <li>Numerical computations.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <script src="quicksort.js"></script>
+</body>
+
+</html>

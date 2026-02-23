@@ -1,0 +1,123 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-image: url(bg.jpg);
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 8px;
+    background-color: #9b59b6;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: #8e44ad;
+}
+
+canvas {
+    background-color: white;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+}
+
+.info-box {
+    margin-top: 15px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    font-size: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-box:hover {
+    transform: scale(1.01);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.algorithm-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 30px;
+    align-items: center;
+}
+
+.algorithm-info .info-box {
+    width: 90%;
+    max-width: 800px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+.sub-box-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.sub-box {
+    flex: 1;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sub-box:hover {
+    background-color: #f3e5f5;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.sub-box h3 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+.advantages {
+    border-left: 5px solid #27ae60;
+}
+
+.disadvantages {
+    border-left: 5px solid #e74c3c;
+}
+
+ul {
+    padding-left: 20px;
+    margin-top: 5px;
+}
+
+ol {
+    padding-left: 20px;
+    margin-top: 5px;
+}

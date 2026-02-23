@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Algorithm Visualizer</title>
+    <link rel="stylesheet" href="array.css">
+    <style>
+        .definition-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .algorithm-box {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .algorithm-content {
+            display: flex;
+            gap: 20px;
+        }
+
+        .algorithm-explanation {
+            flex: 1;
+        }
+
+        .pseudocode {
+            flex: 1;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="color: #ddd;">Sorting Algorithm Visualizer</h1>
+
+    <!-- Array Definition Section -->
+    <div class="definition-box">
+        <h2>What is an Array?</h2>
+        <p>An array is a collection of items stored at contiguous memory locations. It's one of the simplest and most
+            widely used data structures in programming.</p>
+    </div>
+
+    <!-- Content Moved Below -->
+
+    <!-- Array Sorting Section -->
+    <h2 style="color: #ddd;">Array Sorting</h2>
+    <div class="array-controls">
+        <input type="text" id="arrayInput" placeholder="Enter numbers (e.g., 50, 20, 90)">
+        <button class="btn" onclick="generateFromArrayInput()">Create Array</button>
+        <button class="btn" onclick="createArray()">Random Array</button>
+        <button class="btn" onclick="startSorting()">Start Sorting</button>
+
+        <select id="algo" class="select">
+            <option value="bubble">Bubble Sort</option>
+            <option value="selection">Selection Sort</option>
+            <option value="insertion">Insertion Sort</option>
+            <option value="merge">Merge Sort</option>
+            <option value="quick">Quick Sort</option>
+        </select>
+
+        <label for="speed" style="color: #ddd;">Speed:</label>
+        <input type="range" id="speed" min="100" max="1000" step="100" value="500" class="slider">
+    </div>
+
+    <div id="array" class="array-container"></div>
+
+    <!-- Moved Content: Advantages, Disadvantages, Applications -->
+    <div class="algorithm-box">
+        <h3>✅ Advantages</h3>
+        <ul>
+            <li>Random access to elements via index (O(1)).</li>
+            <li>Memory efficient (less overhead than linked lists).</li>
+            <li>Cache friendly due to contiguous memory.</li>
+        </ul>
+    </div>
+
+    <div class="algorithm-box">
+        <h3>❌ Disadvantages</h3>
+        <ul>
+            <li>Fixed size (static arrays).</li>
+            <li>Insertion and deletion are costly (O(n)).</li>
+        </ul>
+    </div>
+
+    <div class="algorithm-box">
+        <h3>🔄 Applications</h3>
+        <ul>
+            <li>Storing data for sequential processing.</li>
+            <li>Implementing other data structures (Stacks, Queues, Heaps).</li>
+            <li>Matrices and image processing.</li>
+        </ul>
+    </div>
+
+    <!-- Algorithm Boxes with Explanations and Pseudocode -->
+    <div class="algorithm-box">
+        <h3>Bubble Sort</h3>
+        <p><strong>Time Complexity:</strong> O(n²) worst case, O(n) best case (when array is already sorted)</p>
+        <div class="algorithm-content">
+            <div class="algorithm-explanation">
+                <p><strong>How it works:</strong></p>
+                <ol>
+                    <li>Repeatedly steps through the list</li>
+                    <li>Compares adjacent elements</li>
+                    <li>Swaps them if they are in the wrong order</li>
+                    <li>The pass through the list is repeated until no swaps are needed</li>
+                    <li>Gets its name because smaller elements "bubble" to the top</li>
+                </ol>
+                <p><strong>Characteristics:</strong></p>
+                <ul>
+                    <li>Simple to understand and implement</li>
+                    <li>Inefficient on large lists</li>
+                    <li>Stable sorting algorithm (maintains relative order)</li>
+                </ul>
+            </div>
+            <div class="pseudocode">
+                procedure bubbleSort(A: list of sortable items)
+                n = length(A)
+                for i from 0 to n-1 do
+                swapped = false
+                for j from 0 to n-i-2 do
+                if A[j] > A[j+1] then
+                swap(A[j], A[j+1])
+                swapped = true
+                end if
+                end for
+                if not swapped then
+                break
+                end if
+                end for
+                end procedure
+            </div>
+        </div>
+    </div>
+
+    <div class="algorithm-box">
+        <h3>Selection Sort</h3>
+        <p><strong>Time Complexity:</strong> O(n²) in all cases</p>
+        <div class="algorithm-content">
+            <div class="algorithm-explanation">
+                <p><strong>How it works:</strong></p>
+                <ol>
+                    <li>Divides the input list into two parts</li>
+                    <li>The sublist of items already sorted</li>
+                    <li>The sublist of items remaining to be sorted</li>
+                    <li>Repeatedly finds the minimum element from unsorted part</li>
+                    <li>Puts it at the beginning of unsorted part</li>
+                </ol>
+                <p><strong>Characteristics:</strong></p>
+                <ul>
+                    <li>Performs well on small lists</li>
+                    <li>Makes minimum number of swaps (O(n) swaps)</li>
+                    <li>Not a stable sort (may change relative order)</li>
+                    <li>In-place algorithm (requires only O(1) additional space)</li>
+                </ul>
+            </div>
+            <div class="pseudocode">
+                procedure selectionSort(A: list of sortable items)
+                n = length(A)
+                for i from 0 to n-2 do
+                minIndex = i
+                for j from i+1 to n-1 do
+                if A[j] < A[minIndex] then minIndex=j end if end for if minIndex ≠ i then swap(A[i], A[minIndex]) end if
+                    end for end procedure </div>
+            </div>
+        </div>
+
+        <div class="algorithm-box">
+            <h3>Insertion Sort</h3>
+            <p><strong>Time Complexity:</strong> O(n²) worst case, O(n) best case (when array is already sorted)</p>
+            <div class="algorithm-content">
+                <div class="algorithm-explanation">
+                    <p><strong>How it works:</strong></p>
+                    <ol>
+                        <li>Builds the final sorted array one item at a time</li>
+                        <li>Much like sorting a hand of playing cards</li>
+                        <li>Takes one element from the input data</li>
+                        <li>Finds the location it belongs in the sorted list</li>
+                        <li>Inserts it in place, repeating until no input elements remain</li>
+                    </ol>
+                    <p><strong>Characteristics:</strong></p>
+                    <ul>
+                        <li>Efficient for small data sets</li>
+                        <li>More efficient than Bubble or Selection Sort in practice</li>
+                        <li>Stable sorting algorithm</li>
+                        <li>Adaptive (performance improves with partially sorted input)</li>
+                        <li>Often used as the recursive base case in divide-and-conquer sorts</li>
+                    </ul>
+                </div>
+                <div class="pseudocode">
+                    procedure insertionSort(A: list of sortable items)
+                    n = length(A)
+                    for i from 1 to n-1 do
+                    key = A[i]
+                    j = i - 1
+                    while j ≥ 0 and A[j] > key do
+                    A[j+1] = A[j]
+                    j = j - 1
+                    end while
+                    A[j+1] = key
+                    end for
+                    end procedure
+                </div>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script src="array.js"></script>
+        <script src="bubblesort.js"></script>
+        <script src="selectionsort.js"></script>
+        <script src="insertionsort.js"></script>
+        <script src="mergesort.js"></script>
+        <script src="quicksort.js"></script>
+</body>
+
+</html>
